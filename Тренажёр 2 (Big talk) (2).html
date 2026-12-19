@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр 2 — Big talk дебаты</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Ic8GNL_WDiuszh-EBumPw1TRVs8TB4lQWHnaz8E5S0rCU3E4ukf81mxKKesDG2cuZskvun55Cyk1auJ1c3M6XWUHvWtuVygSAamd2K7E-noxTnsejQBSPBuIWzMloqrS2wdhPoyomz8VnevqelqxIg" charset="UTF-8"></script><style>
+  :root{
+    --navy:#1f3b73; --blue:#2e74b5; --bg:#eef1f8; --card:#ffffff;
+    --ok:#1e7a34; --bad:#c0392b; --ink:#243043; --muted:#6b7a93;
+    --chip:#e3e9f7; --chip-bd:#c3cfec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .app{max-width:980px;margin:0 auto;padding:16px}
+  header.top{background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:14px}
+  header.top h1{margin:0 0 4px;font-size:1.35rem}
+  header.top .sub{opacity:.85;font-size:.9rem}
+  .progress-wrap{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .bar{flex:1;min-width:180px;height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:#7ee2a0;transition:width .3s}
+  .score{font-weight:700;font-size:.95rem}
+  button{font:inherit;cursor:pointer;border:none;border-radius:8px}
+  .btn{background:var(--blue);color:#fff;padding:7px 14px;font-size:.9rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#eef1f8;color:var(--navy);border:1px solid #c9d3ea}
+  .btn.small{padding:5px 10px;font-size:.82rem}
+  .btn.reset{background:#8a2f2f}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  nav.tabs button{background:#fff;color:var(--navy);border:1px solid #c9d3ea;padding:8px 13px;font-size:.9rem;border-radius:20px}
+  nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  nav.tabs .badge{display:inline-block;min-width:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:#dde5f6;color:var(--navy);font-size:.75rem;text-align:center}
+  nav.tabs button.on .badge{background:rgba(255,255,255,.25);color:#fff}
+  .panel{display:none;background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(31,59,115,.07)}
+  .panel.on{display:block}
+  .panel h2{margin:0 0 6px;color:var(--navy);font-size:1.2rem}
+  .ex{border-top:1px solid #e5eaf4;padding:16px 0 6px}
+  .ex:first-of-type{border-top:none}
+  .ex-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .ex-head h3{margin:0;font-size:1rem;color:var(--blue)}
+  .ex-head .spacer{flex:1}
+  .ex-note{font-size:.87rem;color:var(--muted);margin:2px 0 10px;font-style:italic}
+  .item{padding:8px 0;position:relative}
+  .q{margin-bottom:5px}
+  .q .hint{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+  input.txt{font:inherit;padding:7px 10px;border:1.5px solid #c9d3ea;border-radius:8px;min-width:260px;max-width:100%;width:100%;background:#fbfcff}
+  input.txt:focus{outline:none;border-color:var(--blue);background:#fff}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .row input.txt{flex:1;min-width:220px}
+  .fb{font-weight:700;min-width:24px}
+  .item.ok input.txt{border-color:var(--ok);background:#effaf1}
+  .item.bad input.txt{border-color:var(--bad);background:#fdf1ef}
+  .item.ok .fb{color:var(--ok)} .item.bad .fb{color:var(--bad)}
+  .ans{display:none;margin-top:4px;font-size:.88rem;color:var(--ok);background:#effaf1;border-left:3px solid var(--ok);padding:5px 9px;border-radius:0 6px 6px 0}
+  .ans.show{display:block}
+  .item.bad .ans{display:block;color:#8a4a44;background:#fdf1ef;border-left-color:var(--bad)}
+  input.blank{font:inherit;padding:5px 8px;border:none;border-bottom:2px solid var(--blue);background:#f4f7fd;border-radius:6px 6px 0 0;width:130px;text-align:center}
+  input.blank:focus{outline:none;background:#fff}
+  .item.ok input.blank{border-color:var(--ok);background:#effaf1}
+  .item.bad input.blank{border-color:var(--bad);background:#fdf1ef}
+  .m-left{font-weight:600}
+  .match-row{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap}
+  .match-row .lbl{min-width:230px}
+  select{font:inherit;padding:7px 9px;border:1.5px solid #c9d3ea;border-radius:8px;background:#fbfcff}
+  .match-row.ok select{border-color:var(--ok);background:#effaf1}
+  .match-row.bad select{border-color:var(--bad);background:#fdf1ef}
+  .match-row .fb{display:none}
+  .match-row.ok .fb,.match-row.bad .fb{display:inline}
+  .rights{background:#f6f8fd;border:1px dashed #c9d3ea;border-radius:10px;padding:10px 14px;margin:8px 0 4px;font-size:.95rem}
+  .rights div{padding:2px 0}
+  .bank,.drop{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:10px;min-height:52px;align-items:center}
+  .bank{background:#f6f8fd;border:1px dashed #c9d3ea;margin-bottom:8px}
+  .drop{background:#fbfcff;border:1.5px solid #c9d3ea}
+  .chip{background:var(--chip);border:1.5px solid var(--chip-bd);border-radius:16px;padding:6px 13px;font-size:.95rem;user-select:none;cursor:pointer}
+  .chip:hover{filter:brightness(.96)}
+  .drop .chip{background:#fff;border-color:var(--blue)}
+  .item.ok .drop{border-color:var(--ok);background:#effaf1}
+  .item.bad .drop{border-color:var(--bad);background:#fdf1ef}
+  .lbl-inline{font-size:.85rem;color:var(--muted);display:block;margin-bottom:4px}
+  details.mine{margin-top:4px}
+  details.mine summary{cursor:pointer;font-size:.85rem;color:var(--blue)}
+  .oral-item{background:#f8fafd;border:1px solid #e5eaf4;border-radius:10px;padding:10px 12px;margin:8px 0}
+  .oral-item .model{display:none;margin-top:7px;background:#effaf1;border-left:3px solid var(--ok);padding:7px 10px;border-radius:0 6px 6px 0;font-size:.93rem}
+  .oral-item.shown .model{display:block}
+  .map-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #e0e6f2;font-size:.95rem;flex-wrap:wrap}
+  .map-item .cat{min-width:120px;font-weight:700;color:var(--navy)}
+  .bad-s{color:var(--bad);text-decoration:line-through wavy rgba(192,57,43,.5)}
+  .good-s{color:var(--ok);font-weight:600}
+  .arrow{color:var(--muted)}
+  .warn{background:#fff6e8;border-left:4px solid #e8a33d;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.9rem;margin:8px 0}
+  .rednote{color:var(--bad);font-size:.9rem;font-style:italic;margin-top:6px}
+  .summary{font-size:.85rem;color:var(--muted);margin-left:auto}
+  .ex-foot{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap;align-items:center}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0 4px}
+  @media (max-width:600px){
+    .match-row .lbl{min-width:100%}
+    input.txt{min-width:0}
+    header.top h1{font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Тренажёр 2: ошибки из больших дебатов (Big talk)</h1>
+    <div class="sub">Homework · TV vs books · Social media · Instruments · Shopping — исправляй, заполняй, собирай, проверяй</div>
+    <div class="progress-wrap">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="score" id="scoreText">0 / 63 верно</div>
+      <button class="btn reset" id="resetAll">Сбросить всё</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="panel on" id="panel-map">
+    <h2>Карта ошибок (быстрый обзор)</h2>
+    <div class="ex-note">Красное — что говорил ученик; зелёное — правильный вариант. Эти ошибки не должны повториться в следующих трёх ответах.</div>
+    <div id="mapList"></div>
+  </section>
+
+  <div id="panels"></div>
+
+  <footer>Тренажёр 2 (Big talk) · ответы проверяются автоматически · результаты скачиваются по каждому упражнению отдельно · прогресс сохраняется в браузере и переживает закрытие страницы (для постоянного revision)</footer>
+</div>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+const ERROR_MAP = [
+  ['Число', 'good for teenager', 'good for teenagers'],
+  ['Предлог', 'videos in the internet', 'videos on the internet'],
+  ['Время', 'when we watched a film', 'when we watch a film'],
+  ['Местоимение', 'when person can play', 'when someone can play'],
+  ['Согласование', 'there is interesting, sometimes programmes', 'there are sometimes interesting programmes'],
+  ['Герундий', 'read is better', 'reading is better'],
+  ['Сравнительная степень', 'stories are sometimes interesting', 'stories are sometimes more interesting'],
+  ['Устойчивое выражение', 'on the other hands', 'on the other hand'],
+  ['Артикль', 'this is bad thing', 'this is a bad thing'],
+  ['Лишнее «is»', 'it is develop our brain', 'it develops our brain'],
+  ['Повторы', 'sees, sees, yeah, sees; not always not true; bad swear words', 'sees; not always true; swear words'],
+  ['Лексика', 'build new communicate; other deeds', 'communicate with new people; other activities'],
+  ['Лексика', 'what minus, zero minus', 'there are some drawbacks / disadvantages'],
+  ['Связки', 'начинать предложение с And', 'убрать And (но And finally… — можно)'],
+  ['Смысл', 'we have got much more free time', 'we have got very little free time'],
+  ['Лексика', 'study rules and do tasks', 'learn rules and do exercises'],
+  ['Мусор в речи', 'yes, yes, I don\'t know; we share, we share', 'убрать повторы и слова-заполнители']
+];
+
+const blocks = [
+/* ---------- БЛОК 1. HOMEWORK ---------- */
+{
+  tab:'1 · Homework',
+  title:'Блок 1. Homework should be abolished',
+  ex:[
+    { type:'fix', title:'Упражнение 1. Найди и исправь ошибки',
+      note:'Из ответа «Number nine. Big talk class debate». В некоторых строках две ошибки — исправляй всё.',
+      items:[
+        {q:'And we need, we want to relax and want a rest.',
+         a:['And we want to relax and have a rest.', 'We want to relax and have a rest.',
+            'And we want to relax and rest.', 'We want to relax and rest.']},
+        {q:'Secondly, we have got much more free time.',
+         a:['Secondly, we have got very little free time.', 'We have got very little free time.']},
+        {q:'And we, no, we have got little free time, but we need time for friends, there sport, family and different activities.',
+         a:['We have got little free time, but we need time for friends, sport, family and different activities.',
+            'We have got little free time, but we need time for friends, sport, family, and different activities.']},
+        {q:'Thirdly, sometimes tasks are sometimes very difficult.',
+         a:['Thirdly, tasks are sometimes very difficult.']},
+        {q:'And there is no teacher at home.',
+         a:['And there is no teacher at home to help us.', 'There is no teacher at home to help us.',
+            'And there is no teacher at home to help us with it.']},
+        {q:'On the other hand, homework is good because homework it is good practice.',
+         a:['On the other hand, homework is good because it is good practice.']},
+        {q:'We remember new material and study rules and do tasks.',
+         a:['We remember new material and learn rules and do exercises.',
+            'We remember new material and learn rules and do tasks.']},
+        {q:'Secondly, our teacher sees, sees, yeah, sees our mistakes and helps us.',
+         a:['Secondly, our teacher sees our mistakes and helps us.',
+            'Our teacher sees our mistakes and helps us.']},
+        {q:'And when you do your homework, we get good marks.',
+         a:['When you do your homework, you get good marks.',
+            'When we do our homework, we get good marks.']}
+      ]},
+    { type:'gap', title:'Упражнение 2. Вставь правильный вариант',
+      note:'Подсказки: очень мало · помочь · является · оценки · видит', items:[
+        {q:'We have got {0} free time. (сейчас, из-за домашки)', a:[['very little','little']]},
+        {q:'There is no teacher at home {0} us.', a:[['to help']]},
+        {q:'Homework is good because it {0} good practice.', a:[['is']]},
+        {q:'When you do your homework, you get good {0}.', a:[['marks']]},
+        {q:'Our teacher {0} our mistakes and helps us.', a:[['sees']]}
+      ]},
+    { type:'oral', title:'Упражнение 3. Устный ответ по карточке (дебаты)',
+      note:'Не начинай с «And»! Не повторяй слова (sees, sees). Говори по формуле: On the one hand… / On the other hand…',
+      items:[
+        {q:'Скажи аргументы ЗА (3–4 предложения):', model:'On the one hand, I agree because firstly, we are tired after school. Secondly, we have got very little free time, but we need time for friends, sport, family and different activities. Thirdly, tasks are sometimes very difficult, and there is no teacher at home to help us.'},
+        {q:'Скажи аргументы ПРОТИВ:', model:'On the other hand, homework is good because it is good practice. We remember new material and learn rules and do exercises. Secondly, our teacher sees our mistakes and helps us. Thirdly, homework helps with marks.'},
+        {q:'Что ты получаешь, когда делаешь домашку?', model:'When you do your homework, you get good marks.'},
+        {q:'Повтори вслух без повторов: «our teacher sees, sees, yeah, sees our mistakes»', model:'Our teacher sees our mistakes and helps us.'}
+      ]}
+  ]
+},
+/* ---------- БЛОК 2. TV VS READING ---------- */
+{
+  tab:'2 · TV vs books',
+  title:'Блок 2. Watching TV is better than reading',
+  ex:[
+    { type:'fix', title:'Упражнение 1. Найди и исправь ошибки',
+      note:'В строке №12 ошибки нет — это ловушка: не исправляй правильное!',
+      items:[
+        {q:'We can watch TV, internet on the TV, in TV.',
+         a:['We can watch TV and the Internet on TV.', 'We can watch TV and the Internet; on TV.',
+            'We can watch TV and the internet on TV.']},
+        {q:'Yes, ne, I like films and yeah, I used, I used to watch cartoons, but now I like watching films.',
+         a:['Yes, I like films and I used to watch cartoons, but now I like watching films.',
+            'I like films and I used to watch cartoons, but now I like watching films.',
+            'Yes, I like films, and I used to watch cartoons, but now I like watching films.']},
+        {q:'Secondly, there is interesting, sometimes there are sometimes interesting programmes.',
+         a:['Secondly, there are sometimes interesting programmes.',
+            'There are sometimes interesting programmes.']},
+        {q:'I don\'t know, when we watched a film, looked, we talk about the film.',
+         a:['When we watch a film, we talk about it.',
+            'I don\'t know, when we watch a film, we talk about it.',
+            'When we watch a film, we talk about the film.',
+            'After watching the film we can discuss it.']},
+        {q:'On the other hands, read is better.',
+         a:['On the other hand, reading is better.', 'Reading is better.']},
+        {q:'Books have got more details and their stories are sometimes interesting.',
+         a:['Books have got more details and their stories are sometimes more interesting.',
+            'Books have got more details, and their stories are sometimes more interesting.']},
+        {q:'We learn new words from books and develop, and we develop our brain.',
+         a:['We learn new words from books and develop our brain.',
+            'We learn new words from books, and we develop our brain.']},
+        {q:'Thirdly, books are quiet, yes, yes, I don\'t know.',
+         a:['Thirdly, reading is quiet and calming.', 'Reading is quiet and calming.']},
+        {q:'And shopping with parents is boring.',
+         a:['Shopping with parents is boring.', 'To be honest, shopping with parents is boring.']},
+        {q:'Yes, with parents, not we also go to a cafe after that and we eat tasty food.',
+         a:['Yes, we also go to a café after that and we eat tasty food.',
+            'Yes, we also go to a cafe after that and we eat tasty food.',
+            'We also go to a café after that and we eat tasty food.']},
+        {q:'And I like shopping and with my parents, I think is good.',
+         a:['I like shopping with my parents; I think it\'s good.',
+            'I like shopping with my parents. I think it\'s good.',
+            'I like shopping with my parents, I think it\'s good.']},
+        {q:'On the other hand, reading is better because books have got more details.',
+         noError:true, hint:'Здесь ошибки нет — не исправляй! Или напиши: «без ошибок».',
+         a:['без ошибок','нет ошибок','ошибок нет','нет ошибки','всё верно','все верно','всё правильно','предложение верно','верно','no error']}
+      ]},
+    { type:'gap', title:'Упражнение 2. Вставь правильный вариант',
+      note:'Подсказки: рука · чтение · смотреть · подробности · кафе', items:[
+        {q:'On the other {0}, reading is better.', a:[['hand']]},
+        {q:'{0} is better than watching TV.', a:[['reading']]},
+        {q:'When we {0} a film, we talk about it.', a:[['watch']]},
+        {q:'Books have got more {0} and their stories are sometimes interesting.', a:[['details']]},
+        {q:'We also go to a {0} after that.', a:[['cafe','café']]}
+      ]},
+    { type:'oral', title:'Упражнение 3. Устный ответ по карточке (дебаты)',
+      note:'Не забывай артикли: a film, on TV, the Internet. Не начинай с «And».',
+      items:[
+        {q:'Скажи аргументы ЗА телевизор:', model:'On the one hand, I agree because TV is fun: TV and the Internet; on TV. I like films — I used to watch cartoons, but now I like watching films. Secondly, there are sometimes interesting programmes. When we watch a film, we talk about it.'},
+        {q:'Скажи аргументы ЗА книги:', model:'On the other hand, reading is better because books have got more details and their stories are sometimes more interesting. We learn new words from books and develop our brain. Thirdly, reading is quiet and calming.'},
+        {q:'Shopping with parents — согласен или нет? (без «And» в начале)', model:'I disagree — shopping with parents is not boring. We spend time together, we talk and laugh. We also go to a café after that and we eat tasty food. I like shopping with my parents; I think it\'s good.'},
+        {q:'Что можно обсуждать после фильма?', model:'After watching the film we can discuss it.'}
+      ]}
+  ]
+},
+/* ---------- БЛОК 3. SOCIAL MEDIA ---------- */
+{
+  tab:'3 · Social media',
+  title:'Блок 3. Social media is good for teenagers',
+  ex:[
+    { type:'fix', title:'Упражнение 1. Найди и исправь ошибки',
+      note:'Следи за согласованием (there is/are), предлогами и повторами.',
+      items:[
+        {q:'Social media is good for teenager.',
+         a:['Social media is good for teenagers.']},
+        {q:'Secondly, in there are useful videos in the internet.',
+         a:['Secondly, there are useful videos on the internet.',
+            'Secondly, there are useful videos on the Internet.',
+            'There are useful videos on the internet.']},
+        {q:'And we also learn new things and we can build new communicate.',
+         a:['We also learn new things and we can communicate with new people.',
+            'We also learn new things and we can build new connections.',
+            'We also learn new things and we can make new connections.']},
+        {q:'Thirdly, we share, we share our photos and ideas, and messages.',
+         a:['Thirdly, we share our photos, ideas and messages.',
+            'We share our photos, ideas and messages.',
+            'Thirdly, we share our photos, ideas, and messages.']},
+        {q:'It is fun and for me in the end.',
+         a:['And finally, it is fun for me.', 'Finally, it is fun for me.',
+            'It is fun for me in the end.']},
+        {q:'And we have got less time for homework and other do, other deeds.',
+         a:['We have got less time for homework and other activities.']},
+        {q:'And they write bad comments and bad swear words.',
+         a:['And they write bad comments and swear words.',
+            'They write bad comments and swear words.']},
+        {q:'Thirdly, information is not always not true.',
+         a:['Thirdly, information is not always true.', 'Information is not always true.']}
+      ]},
+    { type:'gap', title:'Упражнение 2. Вставь правильный вариант',
+      note:'Подсказки: подростки · предлог (на) · общаться · занятия · слова · правда', items:[
+        {q:'Social media is good for {0}.', a:[['teenagers']]},
+        {q:'There are useful videos {0} the internet.', a:[['on']]},
+        {q:'We can {0} with new people.', a:[['communicate']]},
+        {q:'We have got less time for homework and other {0}.', a:[['activities']]},
+        {q:'People write bad comments and swear {0}.', a:[['words']]},
+        {q:'Information is not always {0}.', a:[['true']]}
+      ]},
+    { type:'oral', title:'Упражнение 3. Устный ответ по карточке (дебаты)',
+      note:'Не начинай с «And». Не повторяй (share, share / bad, bad). Вместо «what minus» — «there are some disadvantages».',
+      items:[
+        {q:'Скажи аргументы ЗА соцсети:', model:'Social media is good for teenagers. On the one hand, I agree because firstly, we talk with friends online. Secondly, there are useful videos on the internet. We also learn new things and we can communicate with new people and find new friends. Thirdly, we share our photos, ideas and messages. And finally, it is fun for me.'},
+        {q:'Скажи аргументы ПРОТИВ:', model:'On the other hand, there are problems because we spend too much time online. We have got less time for homework and other activities. Secondly, people are often rude and they write bad comments and swear words. Thirdly, information is not always true.'},
+        {q:'Какие полезные видео бывают в интернете?', model:'There are useful videos on the internet — we can learn new things from them.'},
+        {q:'Повтори без повторов: «we share, we share our photos»', model:'We share our photos, ideas and messages.'}
+      ]}
+  ]
+},
+/* ---------- БЛОК 4. PLAYING AN INSTRUMENT ---------- */
+{
+  tab:'4 · Instrument',
+  title:'Блок 4. Every teenager should learn to play an instrument',
+  ex:[
+    { type:'fix', title:'Упражнение 1. Найди и исправь ошибки',
+      note:'Ловушки: «it is develop» → нужен глагол в 3-м лице; «this is bad thing» → где артикль?',
+      items:[
+        {q:'It is a good hobby and you can build new communicate.',
+         a:['It is a good hobby and you can communicate with new people.',
+            'It is a good hobby and you can make new connections.',
+            'It is a good hobby and you can build new connections.']},
+        {q:'And people always like it when person can play, can play an instrument.',
+         a:['People always like it when someone can play an instrument.',
+            'And people always like it when someone can play an instrument.',
+            'People always like it when a person can play an instrument.']},
+        {q:'We learn new skills, yes, and it is develop our brain.',
+         a:['We learn new skills, yes, and it develops our brain.',
+            'We learn new skills and it develops our brain.',
+            'It develops our brain.']},
+        {q:'And we have a good time when we play.',
+         a:['We have a good time when we play.']},
+        {q:'Um, on the other hand, what minus, minus, it is no, no no no, zero minus, zero minus.',
+         a:['On the other hand, there are some disadvantages.',
+            'On the other hand, there are some drawbacks.',
+            'Um, on the other hand, there are some disadvantages.']},
+        {q:'I think this is bad thing.',
+         a:['I think this is a bad thing.', 'This is a bad thing.']}
+      ]},
+    { type:'gap', title:'Упражнение 2. Вставь правильный вариант',
+      note:'Подсказки: недостатки · кто-то · развивает · неопределённый артикль · связи', items:[
+        {q:'On the other hand, there are some {0}.', a:[['disadvantages','drawbacks']]},
+        {q:'People always like it when {0} can play an instrument.', a:[['someone']]},
+        {q:'It {0} our brain.', a:[['develops']]},
+        {q:'I think this is {0} bad thing.', a:[['a']]},
+        {q:'You can make new {0} with people at school.', a:[['connections']]}
+      ]},
+    { type:'oral', title:'Упражнение 3. Устный ответ по карточке (дебаты)',
+      note:'Скажи «за» и «против». Помни: it develops (не it is develop); a bad thing (с артиклем).',
+      items:[
+        {q:'Скажи аргументы ЗА игру на инструменте:', model:'I strongly agree because music is fun. It is a good hobby and you can communicate with new people or make new connections, and people always like it when someone can play an instrument. We learn new skills and it develops our brain. We have a good time when we play.'},
+        {q:'Скажи аргументы ПРОТИВ (без «what minus zero minus»):', model:'On the other hand, there are some disadvantages. It takes a lot of time, and I think this is a bad thing if we have no time for friends.'},
+        {q:'Что развивает музыка?', model:'It develops our brain and we learn new skills.'},
+        {q:'Назови недостаток одним предложением.', model:'On the other hand, there are some disadvantages.'}
+      ]}
+  ]
+},
+/* ---------- БЛОК 5. ЛЕКСИКА ДЕБАТОВ ---------- */
+{
+  tab:'5 · Лексика дебатов',
+  title:'Блок 5. Лексика и связки больших дебатов',
+  ex:[
+    { type:'match', title:'Упражнение 1. Соедини фразу и значение',
+      note:'Поставь в соответствие фразу (1–6) и её значение (a–f).',
+      lefts:['1. abolish (homework)','2. drawback / disadvantage','3. discuss the film',
+             '4. communicate with new people','5. develop our brain','6. free time'],
+      rights:['b. недостаток','f. свободное время','a. отменить',
+              'e. развивать наш мозг','c. обсуждать','d. общаться с новыми людьми'],
+      answer:['a','b','c','d','e','f']},
+    { type:'scramble', title:'Упражнение 2. Собери фразу из слов',
+      note:'Нажимай на слова по порядку. Эта фраза — правильная замена «what minus, zero minus».',
+      items:[
+        {words:['on','the','other','hand','there','are','some','disadvantages'],
+         a:['on the other hand there are some disadvantages']}
+      ]},
+    { type:'oral', title:'Упражнение 3. Мини-тест на автоматизм (2 минуты)',
+      note:'Ответь ПОЛНЫМ предложением, начиная правильно. Потом сравни с эталоном.',
+      items:[
+        {q:'Homework should be abolished — начни с «On the one hand»:', model:'On the one hand, I agree because firstly, we are tired after school and we have got very little free time.'},
+        {q:'Твоя позиция про соцсети (без «And»):', model:'On the other hand, there are problems: we spend too much time online and information is not always true.'},
+        {q:'Что хорошего в игре на инструменте?', model:'It is a good hobby — you can communicate with new people, and it develops our brain.'},
+        {q:'Назови недостаток (без «what minus zero minus»):', model:'On the other hand, there are some disadvantages.'},
+        {q:'Про фильм — с правильными артиклями:', model:'When we watch a film, we talk about it.'},
+        {q:'Сформулируй мысль без «And» в начале:', model:'Finally, it is fun for me. / Shopping with parents is not boring — we spend time together.'}
+      ]}
+  ]
+}
+];
+
+/* ================= ЛОГИКА ================= */
+function norm(s){
+  return (s||'').toLowerCase()
+    .replace(/[’‘`]/g,"'")
+    .replace(/ё/g,'е')
+    .replace(/[^a-zа-я0-9' ]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function normSet(arr){ return new Set((arr||[]).map(norm)); }
+
+const state = { results:{}, total:0 };
+
+function checkableCount(){
+  let n = 0;
+  blocks.forEach(b => b.ex.forEach(e => {
+    if (e.type === 'oral') return;
+    if (e.type === 'match') n += e.lefts.length;
+    else n += e.items.length;
+  }));
+  return n;
+}
+
+function setProgress(){
+  const total = state.total;
+  const done = Object.values(state.results).filter(Boolean).length;
+  document.getElementById('scoreText').textContent = done + ' / ' + total + ' верно';
+  document.getElementById('barFill').style.width = (total ? (100*done/total) : 0) + '%';
+  document.querySelectorAll('nav.tabs button[data-b]').forEach(btn => {
+    const bi = +btn.dataset.b;
+    let t = 0, c = 0;
+    blocks[bi].ex.forEach((e, ei) => {
+      if (e.type === 'oral') return;
+      const cnt = e.type === 'match' ? e.lefts.length : e.items.length;
+      t += cnt;
+      e.items && e.items.forEach((_, ii) => { if (state.results[bi+'-'+ei+'-'+ii]) c++; });
+      if (e.type === 'match') { for (let i = 0; i < cnt; i++) if (state.results[bi+'-'+ei+'-'+i]) c++; }
+    });
+    btn.querySelector('.badge').textContent = c + '/' + t;
+  });
+}
+
+function fbSpan(){
+  const s = document.createElement('span');
+  s.className = 'fb';
+  return s;
+}
+function ansDiv(text){
+  const d = document.createElement('div');
+  d.className = 'ans';
+  d.textContent = 'Ответ: ' + text;
+  return d;
+}
+
+/* ---- рендер упражнений ---- */
+function renderExercise(bi, ei, e, panel){
+  const ex = document.createElement('div');
+  ex.className = 'ex';
+
+  const head = document.createElement('div');
+  head.className = 'ex-head';
+  const h3 = document.createElement('h3');
+  h3.textContent = e.title;
+  head.appendChild(h3);
+  head.appendChild(Object.assign(document.createElement('span'), {className:'spacer'}));
+
+  const summary = document.createElement('span');
+  summary.className = 'summary';
+
+  if (e.type !== 'oral'){
+    const rev = document.createElement('button');
+    rev.className = 'btn small ghost';
+    rev.textContent = 'Показать ответы';
+    rev.onclick = () => toggleAnswers(ex);
+    const rst = document.createElement('button');
+    rst.className = 'btn small ghost';
+    rst.textContent = 'Сбросить';
+    rst.onclick = () => resetEx(bi, ei, ex, summary);
+    head.appendChild(rev); head.appendChild(rst);
+    head.appendChild(summary);
+  }
+  ex.appendChild(head);
+
+  if (e.note){
+    const n = document.createElement('div');
+    n.className = 'ex-note';
+    n.textContent = e.note;
+    ex.appendChild(n);
+  }
+
+  if (e.type === 'fix'){
+    e.items.forEach((it, ii) => {
+      const item = document.createElement('div');
+      item.className = 'item'; item.dataset.ii = ii;
+      const q = document.createElement('div');
+      q.className = 'q'; q.textContent = (ii+1) + '. ' + it.q;
+      if (it.hint){ const h = document.createElement('span'); h.className='hint'; h.textContent = it.hint; q.appendChild(h); }
+      item.appendChild(q);
+      const row = document.createElement('div'); row.className = 'row';
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.className = 'txt';
+      inp.placeholder = it.noError ? 'Введи исправленный вариант или «без ошибок»' : 'Исправленный вариант…';
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkEx(bi, ei, summary); });
+      inp.addEventListener('input', scheduleSave);
+      row.appendChild(inp); row.appendChild(fbSpan());
+      item.appendChild(row);
+      const variants = it.noError
+        ? [...normSet(it.a), norm(it.q)]
+        : [...normSet(it.a)];
+      const expected = it.noError ? '«без ошибок» — предложение уже правильное' : it.a[0];
+      item._expected = expected;
+      item.appendChild(ansDiv(expected));
+      item._check = () => {
+        const v = norm(inp.value);
+        return v !== '' && variants.includes(v);
+      };
+      ex.appendChild(item);
+    });
+  }
+
+  if (e.type === 'gap'){
+    e.items.forEach((it, ii) => {
+      const item = document.createElement('div');
+      item.className = 'item'; item.dataset.ii = ii;
+      const q = document.createElement('div'); q.className = 'q';
+      q.textContent = (ii+1) + '. ';
+      const blanks = [];
+      const re = /\{(\d+)\}/g;
+      let last = 0, m;
+      while ((m = re.exec(it.q)) !== null){
+        q.appendChild(document.createTextNode(it.q.slice(last, m.index)));
+        const inp = document.createElement('input');
+        inp.type = 'text'; inp.className = 'blank'; inp.size = 12;
+        inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkEx(bi, ei, summary); });
+        inp.addEventListener('input', scheduleSave);
+        q.appendChild(inp);
+        blanks.push(inp);
+        last = m.index + m[0].length;
+      }
+      q.appendChild(document.createTextNode(it.q.slice(last)));
+      item.appendChild(q);
+      item.appendChild(fbSpan());
+      const ansText = it.a.map(v => v.join(' / ')).join('  |  ');
+      item._expected = ansText;
+      item.appendChild(ansDiv(ansText));
+      item._blanks = blanks;
+      item._check = () => blanks.every((inp, bi2) => {
+        const v = norm(inp.value);
+        return v !== '' && normSet(it.a[bi2]).has(v);
+      });
+      ex.appendChild(item);
+    });
+  }
+
+  if (e.type === 'match'){
+    const rights = document.createElement('div');
+    rights.className = 'rights';
+    e.rights.forEach(r => { const d = document.createElement('div'); d.textContent = r; rights.appendChild(d); });
+    ex.appendChild(rights);
+    e.lefts.forEach((l, ii) => {
+      const item = document.createElement('div');
+      item.className = 'match-row item'; item.dataset.ii = ii;
+      const lbl = document.createElement('span');
+      lbl.className = 'lbl m-left'; lbl.textContent = l;
+      const sel = document.createElement('select');
+      const opt0 = document.createElement('option');
+      opt0.value = ''; opt0.textContent = '— выбери —';
+      sel.appendChild(opt0);
+      sel.addEventListener('change', scheduleSave);
+      e.rights.forEach(r => {
+        const o = document.createElement('option');
+        o.value = r.charAt(0); o.textContent = r;
+        sel.appendChild(o);
+      });
+      item.appendChild(lbl); item.appendChild(sel);
+      item.appendChild(fbSpan());
+      const rightIdx = e.rights.findIndex(x => x.startsWith(e.answer[ii] + '.'));
+      item._expected = l + ' → ' + e.rights[rightIdx];
+      item.appendChild(ansDiv(item._expected));
+      item._check = () => sel.value !== '' && sel.value === e.answer[ii];
+      ex.appendChild(item);
+    });
+  }
+
+  if (e.type === 'scramble'){
+    e.items.forEach((it, ii) => {
+      const item = document.createElement('div');
+      item.className = 'item'; item.dataset.ii = ii;
+      const q = document.createElement('div'); q.className = 'q';
+      q.textContent = (ii+1) + '. Собери предложение из слов:';
+      item.appendChild(q);
+
+      const bank = document.createElement('div'); bank.className = 'bank';
+      const drop = document.createElement('div'); drop.className = 'drop';
+      const lbl = document.createElement('span'); lbl.className = 'lbl-inline'; lbl.textContent = 'Твоё предложение:';
+      const fb = fbSpan();
+
+      it.words.forEach(w => {
+        const c = document.createElement('span');
+        c.className = 'chip'; c.textContent = w;
+        c.onclick = () => { drop.appendChild(c); scheduleSave(); };
+        bank.appendChild(c);
+      });
+      item._allChips = Array.from(bank.querySelectorAll('.chip'));
+      drop.addEventListener('click', ev => {
+        if (ev.target.classList.contains('chip')){ bank.appendChild(ev.target); scheduleSave(); }
+      });
+
+      item.appendChild(bank);
+      item.appendChild(lbl);
+      const row = document.createElement('div'); row.className = 'row';
+      row.appendChild(drop); row.appendChild(fb);
+      item.appendChild(row);
+      item._expected = it.a[0];
+      item._drop = drop;
+      item.appendChild(ansDiv(it.a[0]));
+      item._check = () => {
+        const txt = Array.from(drop.querySelectorAll('.chip')).map(c => c.textContent).join(' ');
+        return txt.trim() !== '' && normSet(it.a).has(norm(txt));
+      };
+      item._clear = () => {
+        // вернуть все чипы в банк в исходном порядке (переживает повторяющиеся слова)
+        if (item._allChips) item._allChips.forEach(c => bank.appendChild(c));
+      };
+      ex.appendChild(item);
+    });
+  }
+
+  if (e.type === 'oral'){
+    e.items.forEach((it) => {
+      const item = document.createElement('div');
+      item.className = 'oral-item';
+      const q = document.createElement('div');
+      q.className = 'q'; q.textContent = it.q;
+      item.appendChild(q);
+      const btn = document.createElement('button');
+      btn.className = 'btn small ghost';
+      btn.textContent = 'Показать эталон';
+      btn.onclick = () => {
+        item.classList.toggle('shown');
+        btn.textContent = item.classList.contains('shown') ? 'Скрыть эталон' : 'Показать эталон';
+      };
+      item.appendChild(btn);
+      const model = document.createElement('div');
+      model.className = 'model';
+      model.innerHTML = '<b>Эталон:</b> ' + it.model;
+      item.appendChild(model);
+      ex.appendChild(item);
+    });
+  }
+
+  // ---- кнопки после упражнения ----
+  const foot = document.createElement('div');
+  foot.className = 'ex-foot';
+  if (e.type !== 'oral'){
+    const chk = document.createElement('button');
+    chk.className = 'btn';
+    chk.textContent = 'Проверить';
+    chk.onclick = () => checkEx(bi, ei, summary);
+    foot.appendChild(chk);
+  }
+  const dl = document.createElement('button');
+  dl.className = 'btn ghost';
+  dl.textContent = 'Скачать результаты';
+  dl.onclick = () => downloadResults(bi, ei);
+  foot.appendChild(dl);
+  ex.appendChild(foot);
+
+  panel.appendChild(ex);
+}
+
+function checkEx(bi, ei, summary){
+  const panel = document.getElementById('panel-b' + bi);
+  const ex = panel.querySelectorAll('.ex')[ei];
+  let ok = 0, n = 0;
+  ex.querySelectorAll('.item').forEach(item => {
+    n++;
+    const good = item._check ? item._check() : false;
+    item.classList.remove('ok', 'bad');
+    item.classList.add(good ? 'ok' : 'bad');
+    const fb = item.querySelector('.fb');
+    if (fb) fb.textContent = good ? '✓' : '✗';
+    if (good) ok++;
+    state.results[bi + '-' + ei + '-' + item.dataset.ii] = good;
+  });
+  if (summary) summary.textContent = ok + ' / ' + n + ' верно';
+  saveNow();
+  setProgress();
+}
+
+function toggleAnswers(ex){
+  const anyHidden = !ex.querySelector('.ans.show');
+  ex.querySelectorAll('.ans').forEach(a => a.classList.toggle('show', anyHidden));
+}
+
+function resetEx(bi, ei, ex, summary){
+  ex.querySelectorAll('.item').forEach(item => {
+    item.classList.remove('ok', 'bad');
+    const fb = item.querySelector('.fb'); if (fb) fb.textContent = '';
+    if (item._blanks) item._blanks.forEach(i => i.value = '');
+    const inp = item.querySelector('input.txt'); if (inp) inp.value = '';
+    if (item._clear) item._clear();
+    ex.querySelectorAll('.ans').forEach(a => a.classList.remove('show'));
+    delete state.results[bi + '-' + ei + '-' + item.dataset.ii];
+  });
+  if (summary) summary.textContent = '';
+  saveNow();
+  setProgress();
+}
+
+function resetAll(){
+  state.results = {};
+  document.querySelectorAll('.panel').forEach(p => {
+    p.querySelectorAll('.ex').forEach(ex => {
+      ex.querySelectorAll('.item').forEach(item => {
+        item.classList.remove('ok','bad');
+        const fb = item.querySelector('.fb'); if (fb) fb.textContent = '';
+        if (item._blanks) item._blanks.forEach(i => i.value = '');
+        const inp = item.querySelector('input.txt'); if (inp) inp.value = '';
+        if (item._clear) item._clear();
+      });
+      ex.querySelectorAll('.ans').forEach(a => a.classList.remove('show'));
+      const s = ex.querySelector('.summary'); if (s) s.textContent = '';
+      ex.querySelectorAll('.oral-item').forEach(o => {
+        o.classList.remove('shown');
+        const b = o.querySelector('button'); if (b) b.textContent = 'Показать эталон';
+      });
+    });
+  });
+  clearSaved();
+  setProgress();
+}
+
+/* ---- выгрузка результатов в txt ---- */
+function studentAnswerText(item, e){
+  if (item._blanks) return item._blanks.map(i => i.value.trim() || '—').join('  |  ');
+  if (e.type === 'match'){
+    const sel = item.querySelector('select');
+    return sel && sel.value ? sel.options[sel.selectedIndex].text : '— не выбрано —';
+  }
+  if (item._drop){
+    const chips = Array.from(item._drop.querySelectorAll('.chip')).map(c => c.textContent);
+    return chips.length ? chips.join(' ') : '— пусто —';
+  }
+  const inp = item.querySelector('input.txt');
+  return inp && inp.value.trim() ? inp.value.trim() : '— пусто —';
+}
+
+function exerciseReport(bi, ei){
+  const b = blocks[bi], e = b.ex[ei];
+  const L = [];
+  L.push('ТРЕНАЖЁР 2 — BIG TALK ДЕБАТЫ');
+  L.push(b.title + ' — ' + e.title);
+  L.push('Дата: ' + new Date().toLocaleString('ru-RU'));
+  L.push('');
+  if (e.type === 'oral'){
+    e.items.forEach((it, i) => {
+      L.push((i+1) + '. ' + it.q);
+      L.push('   Эталон: ' + it.model);
+      L.push('');
+    });
+    L.push('Устное задание: сравни свой ответ с эталоном и отметь сам.');
+  } else {
+    const panel = document.getElementById('panel-b' + bi);
+    const exEl = panel.querySelectorAll('.ex')[ei];
+    let ok = 0, n = 0;
+    exEl.querySelectorAll('.item').forEach((item, ii) => {
+      n++;
+      const st = state.results[bi + '-' + ei + '-' + ii];
+      if (st === true) ok++;
+      let q = e.type === 'match' ? e.lefts[ii] : e.items[ii].q;
+      q = q.replace(/\{(\d+)\}/g, '____');
+      L.push(e.type === 'match' ? q : (ii+1) + '. ' + q);
+      L.push('   Ответ: ' + studentAnswerText(item, e));
+      L.push('   Результат: ' + (st === true ? 'верно ✓' : st === false ? 'неверно ✗' : 'не проверено'));
+      L.push('   Эталон: ' + (item._expected || '—'));
+      L.push('');
+    });
+    L.push('ИТОГ: ' + ok + ' / ' + n + ' верно');
+  }
+  return L.join('\r\n');
+}
+
+function downloadResults(bi, ei){
+  const text = exerciseReport(bi, ei);
+  const name = 'Тренажёр2_Блок' + (bi + 1) + '_Упр' + (ei + 1) + '.txt';
+  const blob = new Blob(['\ufeff' + text], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---- сохранение прогресса между уроками (localStorage) ---- */
+const LS_KEY = 'revision-trainer2-v1';
+let _saveTimer = null;
+
+function saveNow(){
+  if (_saveTimer){ clearTimeout(_saveTimer); _saveTimer = null; }
+  try{
+    const data = { inputs:{}, results: Object.assign({}, state.results) };
+    blocks.forEach((b, bi) => b.ex.forEach((e, ei) => {
+      if (e.type === 'oral') return;
+      const panel = document.getElementById('panel-b' + bi);
+      if (!panel) return;
+      const exEl = panel.querySelectorAll('.ex')[ei];
+      if (!exEl) return;
+      exEl.querySelectorAll('.item').forEach((item, ii) => {
+        const k = bi + '-' + ei + '-' + ii;
+        if (item._blanks) data.inputs[k] = { g: item._blanks.map(x => x.value) };
+        else if (e.type === 'match'){ const s = item.querySelector('select'); data.inputs[k] = { s: s ? s.value : '' }; }
+        else if (item._drop) data.inputs[k] = { c: Array.from(item._drop.querySelectorAll('.chip')).map(x => x.textContent) };
+        else { const i2 = item.querySelector('input.txt'); data.inputs[k] = { t: i2 ? i2.value : '' }; }
+      });
+    }));
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function scheduleSave(){
+  if (_saveTimer) clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(saveNow, 300);
+}
+function loadSaved(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(LS_KEY); }catch(e){} }
+
+function restoreAll(){
+  const data = loadSaved();
+  if (!data) return;
+  state.results = data.results || {};
+  const inputs = data.inputs || {};
+  blocks.forEach((b, bi) => b.ex.forEach((e, ei) => {
+    if (e.type === 'oral') return;
+    const panel = document.getElementById('panel-b' + bi);
+    if (!panel) return;
+    const exEl = panel.querySelectorAll('.ex')[ei];
+    if (!exEl) return;
+    const items = exEl.querySelectorAll('.item');
+    // сводка упражнения
+    let any = false, ok = 0;
+    for (const k in state.results){
+      if (k.indexOf(bi + '-' + ei + '-') === 0){ any = true; if (state.results[k] === true) ok++; }
+    }
+    if (any){
+      const sm = exEl.querySelector('.summary');
+      if (sm) sm.textContent = ok + ' / ' + items.length + ' верно';
+    }
+    items.forEach((item, ii) => {
+      const key = bi + '-' + ei + '-' + ii;
+      const v = inputs[key];
+      if (v){
+        if (item._blanks && v.g) item._blanks.forEach((x, kk) => { if (v.g[kk] != null) x.value = v.g[kk]; });
+        else if (e.type === 'match'){ const s = item.querySelector('select'); if (s && v.s) s.value = v.s; }
+        else if (item._drop && v.c){
+          const bank = item.querySelector('.bank');
+          v.c.forEach(txt => {
+            const chip = bank ? Array.from(bank.querySelectorAll('.chip')).find(c => c.textContent === txt) : null;
+            if (chip) item._drop.appendChild(chip);
+          });
+        }
+        else { const i2 = item.querySelector('input.txt'); if (i2 && v.t) i2.value = v.t; }
+      }
+      const st = state.results[key];
+      if (st === true || st === false){
+        item.classList.add(st ? 'ok' : 'bad');
+        const fb = item.querySelector('.fb');
+        if (fb) fb.textContent = st ? '✓' : '✗';
+      }
+    });
+  }));
+}
+
+/* ---- сборка страницы ---- */
+function build(){
+  const tabs = document.getElementById('tabs');
+  const panels = document.getElementById('panels');
+
+  const mkTab = (label, target, isBlock, bi) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (isBlock){
+      b.dataset.b = bi;
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = '0/0';
+      b.appendChild(badge);
+    }
+    b.onclick = () => {
+      document.querySelectorAll('nav.tabs button').forEach(x => x.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      document.getElementById(target).classList.add('on');
+    };
+    tabs.appendChild(b);
+  };
+
+  mkTab('Карта ошибок', 'panel-map', false, -1);
+
+  blocks.forEach((b, bi) => {
+    const panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.id = 'panel-b' + bi;
+    const h2 = document.createElement('h2');
+    h2.textContent = b.title;
+    panel.appendChild(h2);
+    b.ex.forEach((e, ei) => renderExercise(bi, ei, e, panel));
+    panels.appendChild(panel);
+    mkTab(b.tab, 'panel-b' + bi, true, bi);
+  });
+
+  const mapList = document.getElementById('mapList');
+  ERROR_MAP.forEach(([cat, bad, good]) => {
+    const row = document.createElement('div');
+    row.className = 'map-item';
+    const c = document.createElement('span'); c.className = 'cat'; c.textContent = cat;
+    const bb = document.createElement('span'); bb.className = 'bad-s'; bb.textContent = bad;
+    const ar = document.createElement('span'); ar.className = 'arrow'; ar.textContent = '→';
+    const g = document.createElement('span'); g.className = 'good-s'; g.textContent = good;
+    row.appendChild(c); row.appendChild(bb); row.appendChild(ar); row.appendChild(g);
+    mapList.appendChild(row);
+  });
+
+  state.total = checkableCount();
+  document.getElementById('scoreText').textContent = '0 / ' + state.total + ' верно';
+  document.getElementById('resetAll').onclick = resetAll;
+  restoreAll();
+  setProgress();
+}
+build();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c7db7d5a29e948',t:'MTc5NzY5ODUxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c7db7d5a29e948',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
